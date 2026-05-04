@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每月多進來多少？</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: #0d0d0d;
+    color: #f0ede6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .card {
+    background: #161616;
+    border: 0.5px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 36px 32px;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .label-top {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0ede6;
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+
+  h1 span {
+    color: #c9f060;
+  }
+
+  .input-group {
+    margin-bottom: 28px;
+  }
+
+  .input-label {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .amount-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 32px;
+    font-weight: 500;
+    color: #f0ede6;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 3px;
+    background: #2a2a2a;
+    border-radius: 2px;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #c9f060;
+    cursor: pointer;
+    border: 3px solid #0d0d0d;
+  }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid #222;
+    margin: 28px 0;
+  }
+
+  .result-label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .result-name {
+    font-size: 14px;
+    color: #888;
+  }
+
+  .result-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: #c9f060;
+  }
+
+  .result-value.big {
+    font-size: 36px;
+    color: #c9f060;
+  }
+
+  .highlight-box {
+    background: #1e2a10;
+    border: 0.5px solid #3a5a18;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .highlight-box .hl-label {
+    font-size: 12px;
+    color: #6a8a40;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .highlight-box .hl-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 40px;
+    font-weight: 700;
+    color: #c9f060;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .highlight-box .hl-sub {
+    font-size: 12px;
+    color: #6a8a40;
+  }
+
+  .note {
+    font-size: 11px;
+    color: #444;
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    background: #c9f060;
+    color: #0d0d0d;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+  }
+
+  .cta-btn:hover { opacity: 0.88; }
+
+  .range-hints {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .range-hint {
+    font-size: 11px;
+    color: #444;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="label-top">免費試算</div>
+  <h1>你的錢每個月<br>可以幫你生多少？</h1>
+
+  <div class="input-group">
+    <span class="input-label">你手上有多少錢可以配置？</span>
+    <div class="amount-display" id="amountDisplay">NT$ 500,000</div>
+    <input type="range" id="amountSlider" min="100000" max="3000000" step="50000" value="500000">
+    <div class="range-hints">
+      <span class="range-hint">10萬</span>
+      <span class="range-hint">300萬</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="result-label">配置後估算</div>
+
+  <div class="result-row">
+    <span class="result-name">每月最低估算</span>
+    <span class="result-value" id="low">—</span>
+  </div>
+  <div class="result-row">
+    <span class="result-name">每月最高估算</span>
+    <span class="result-value" id="high">—</span>
+  </div>
+  <div class="result-row">
+    <span class="result-name">一年累積</span>
+    <span class="result-value" id="yearly">—</span>
+  </div>
+
+  <div class="highlight-box">
+    <div class="hl-label">每個月平均多進來</div>
+    <div class="hl-value" id="avg">—</div>
+    <div class="hl-sub">幫你蓋掉部分房貸或生活開銷</div>
+  </div>
+
+  <p class="note">以海外配息基金年化報酬率 6–10% 估算<br>實際金額依市場狀況而定</p>
+
+  <button class="cta-btn" onclick="window.open('https://forms.gle/CReyRVC81h3nftnF7','_blank')">
+    想知道我的怎麼配？填諮詢表單 →
+  </button>
+</div>
+
+<script>
+  const slider = document.getElementById('amountSlider');
+
+  function fmt(n) {
+    return 'NT$ ' + Math.round(n).toLocaleString('zh-TW');
+  }
+
+  function update() {
+    const amt = parseInt(slider.value);
+    const lowRate = 0.06 / 12;
+    const highRate = 0.10 / 12;
+    const lowVal = amt * lowRate;
+    const highVal = amt * highRate;
+    const avgVal = (lowVal + highVal) / 2;
+
+    document.getElementById('amountDisplay').textContent = fmt(amt);
+    document.getElementById('low').textContent = fmt(lowVal);
+    document.getElementById('high').textContent = fmt(highVal);
+    document.getElementById('yearly').textContent = fmt(avgVal * 12);
+    document.getElementById('avg').textContent = fmt(avgVal);
+  }
+
+  slider.addEventListener('input', update);
+  update();
+</script>
+</body>
+</html>
